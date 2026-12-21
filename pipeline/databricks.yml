@@ -1,0 +1,37 @@
+bundle:
+  name: ai-lab6-mlops-shendiukh
+
+variables:
+  alert_email:
+    description: Email for job failure and long-run alerts
+    default: roksolana.shendiukh@gmail.com
+  inference_max_seconds:
+    description: Duration alert threshold for inference-v4, seconds
+    default: 600
+  training_max_seconds:
+    description: Duration alert threshold for training-v4, seconds
+    default: 900
+  promote_max_seconds:
+    description: Duration alert threshold for promote-v4, seconds
+    default: 300
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    default: true
+    presets:
+      name_prefix: "[dev shendiukh] "
+      trigger_pause_status: PAUSED
+      tags:
+        environment: dev
+    workspace:
+      host: https://dbc-082401e2-b8a0.cloud.databricks.com
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-082401e2-b8a0.cloud.databricks.com
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      user_name: ${workspace.current_user.userName}

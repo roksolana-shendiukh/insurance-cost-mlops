@@ -1,0 +1,84 @@
+
+@startuml uml_components
+title Lab 6, variant 4: components of the lakehouse ML pipeline
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam nodesep 40
+skinparam ranksep 50
+
+package "Git repository (pipeline/)" as repo {
+  component "databricks.yml\ntargets dev / prod,\nalert_email, *_max_seconds" as bundle
+  component "config.yaml\nvariant, data contract,\ntables, thresholds" as cfg
+  component "src/\nlakehouse, quality, ml,\nmonitoring, inference, registry" as src
+  component "data/dq_checks.yml\nDQX rules" as rules
+}
+
+package "Lakeflow Jobs" as jobs {
+  rectangle "inference-v4  (every 2 min, max_concurrent_runs 1)" as j_inf {
+    component "ingest_batches" as t_ing
+    component "process_batch" as t_proc
+    component "check_retrain\n(condition)" as t_check
+    component "retrain\n(run_job_task)" as t_retrain
+  }
+  rectangle "training-v4" as j_train {
+    component "validate_reference" as t_val
+    component "prepare_data" as t_prep
+    component "train_candidates\n(for each, 4 parallel)" as t_cand
+    component "select_and_register" as t_sel
+  }
+  rectangle "promote-v4" as j_prom {
+    component "promote" as t_prom
+  }
+  rectangle "chaos-v4" as j_chaos {
+    component "step1..step3\n(max_retries 2)" as t_chaos
+  }
+}
+
+package "Unity Catalog: workspace.dev_shendiukh_lab6" as uc {
+  database "Volume data\nraw/, landing/batches/" as vol
+  database "bronze\n(all strings)" as bronze
+  database "silver\nreference, batches" as silver
+  database "silver_quarantine" as quar
+  database "gold_predictions\n(client data)" as gold
+  database "ops_batch_status\nops_monitoring_metrics" as ops
+  database "Model registry\n@champion @challenger\n@baseline" as ml_reg
+}
+
+cloud "MLflow Experiments\ntraining, monitoring" as ml_exp
+actor "Reviewer" as human
+node "Email\nfailure / duration" as mail
+
+bundle -[hidden]> cfg
+cfg -[hidden]> src
+src -[hidden]> rules
+
+repo ..> jobs : bundle deploy
+
+t_ing -down-> t_proc
+t_proc -down-> t_check
+t_check -down-> t_retrain : retrain = true
+t_val -down-> t_prep
+t_prep -down-> t_cand
+t_cand -down-> t_sel
+t_retrain -right-> t_val : upto_batch = b
+
+vol -> bronze : Auto Loader
+bronze -> silver : contract + DQX
+bronze --> quar : rejected
+silver -> gold : @champion
+gold -[hidden]> ops
+ops -[hidden]> ml_reg
+
+t_ing ..> vol
+t_proc ..> silver
+t_proc ..> ops
+t_proc ..> ml_exp : batch-N
+t_prep ..> silver : VERSION AS OF
+t_sel ..> ml_exp : train-upto-N
+t_sel ..> ml_reg : @challenger
+human --> t_prom : approve / reject
+t_prom ..> ml_reg : move @champion
+jobs ..> mail
+@enduml

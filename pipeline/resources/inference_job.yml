@@ -1,0 +1,82 @@
+resources:
+  jobs:
+    inference_job:
+      name: inference-v4
+      email_notifications:
+        on_failure:
+          - ${var.alert_email}
+        on_duration_warning_threshold_exceeded:
+          - ${var.alert_email}
+      health:
+        rules:
+          - metric: RUN_DURATION_SECONDS
+            op: GREATER_THAN
+            value: ${var.inference_max_seconds}
+      description: "Lakehouse batch inference: Auto Loader to bronze, DQX to silver or quarantine, champion to gold, retrain on alert"
+      max_concurrent_runs: 1
+      queue:
+        enabled: false
+      schedule:
+        quartz_cron_expression: "0 0/2 * * * ?"
+        timezone_id: Europe/Kiev
+        pause_status: PAUSED
+
+      parameters:
+        - name: batch_id
+          default: "0"
+        - name: mode
+          default: scheduled
+        - name: auto_retrain
+          default: "false"
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "3"
+            dependencies:
+              - -r ${workspace.file_path}/requirements.txt
+
+      tasks:
+        - task_key: ingest_batches
+          environment_key: default
+          spark_python_task:
+            python_file: ../tasks/ingest_batches.py
+            parameters:
+              - --target
+              - ${bundle.target}
+
+        - task_key: process_batch
+          depends_on:
+            - task_key: ingest_batches
+          environment_key: default
+          spark_python_task:
+            python_file: ../tasks/process_batch.py
+            parameters:
+              - --target
+              - ${bundle.target}
+              - --batch-id
+              - "{{job.parameters.batch_id}}"
+              - --mode
+              - "{{job.parameters.mode}}"
+              - --auto-retrain
+              - "{{job.parameters.auto_retrain}}"
+              - --run-id
+              - "{{job.run_id}}"
+
+        - task_key: check_retrain
+          depends_on:
+            - task_key: process_batch
+          condition_task:
+            op: EQUAL_TO
+            left: "{{tasks.process_batch.values.retrain}}"
+            right: "true"
+
+        - task_key: retrain
+          depends_on:
+            - task_key: check_retrain
+              outcome: "true"
+          run_job_task:
+            job_id: ${resources.jobs.training_job.id}
+            job_parameters:
+              upto_batch: "{{tasks.process_batch.values.upto_batch}}"
+              search: "false"

@@ -1,0 +1,61 @@
+
+@startuml uml_activity
+title inference-v4: processing one batch (variant 4)
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+
+start
+partition "ingest_batches" {
+  :ingest_files(): Auto Loader\nlanding/batches/*.csv -> bronze_insurance_batches\n(all columns as strings);
+}
+partition "process_batch" {
+  :next_batch(): smallest batch_id in bronze\nwithout a row in ops_batch_status;
+  if (batch found?) then (no)
+    :log "no batches left";
+    stop
+  else (yes)
+  endif
+  :check_batch(cfg, bronze rows)\ncast_to_contract() with try_cast\nDQX rules from dq_checks.yml;
+  if (missing columns, type errors\nor invalid rows > 5 %?) then (yes)
+    :quarantine_rows(): whole batch\n-> silver_quarantine;
+    :reconcile(): bronze = 0 + quarantine;
+    :write_status(status = "quarantined");
+    stop
+  else (no)
+  endif
+  :invalid rows -> silver_quarantine\nvalid rows -> silver_batches\n(replaceWhere, CHECK constraints);
+  if (reconcile(): bronze = silver + quarantine?) then (no)
+    #pink:raise error\n(task Failed, email);
+    stop
+  else (yes)
+  endif
+  :load_champion(): models:/...@champion\npredict -> gold_predictions\n(features, prediction, batch_id, predicted_at);
+  :monitor_batch()\npsi() per feature (10 bins), MAE,\ndegradation(), rows_change;
+  if (max_psi > 0.2 or degradation > 0.10?) then (yes)
+    :alert = True;
+  else (no)
+    :alert = False;
+  endif
+  :append -> ops_monitoring_metrics\nMERGE -> ops_batch_status (job_run_id)\nMLflow run batch-N + report.md;
+}
+if (alert and auto_retrain?) then (yes)
+  partition "retrain -> training-v4" {
+    :train candidates on reference + batches 1..b\n(silver, accepted rows only);
+    if (skill >= 0.3 and is_better(margin 0.01)?) then (yes)
+      :register_version(alias = "challenger")\ndecision = "pending";
+      partition "promote-v4 (human)" {
+        if (approve?) then (yes)
+          :move @champion to challenger;
+        else (no)
+          :keep @champion,\ntag decision = "rejected";
+        endif
+      }
+    else (no)
+      :keep @champion;
+    endif
+  }
+else (no)
+endif
+stop
+@enduml

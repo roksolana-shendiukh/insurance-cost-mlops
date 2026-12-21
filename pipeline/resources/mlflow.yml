@@ -1,0 +1,14 @@
+resources:
+  experiments:
+    training:
+      name: /Shared/lab6-v4-shendiukh
+
+    monitoring:
+      name: /Shared/lab6-v4-shendiukh-monitoring
+
+  registered_models:
+    insurance_model:
+      catalog_name: workspace
+      schema_name: ${resources.schemas.lab6.name}
+      name: lab6_v4_shendiukh
+      comment: "Insurance charges regression model, variant 4; alias champion marks the production version"

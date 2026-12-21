@@ -1,0 +1,5 @@
+run,seconds,cache_hits,candidates
+cold (refresh),5.921736354000018,0,7
+repeated,1.539106258000004,7,7
+again,1.211384771999974,7,7
+different split,5.475908070999992,0,7

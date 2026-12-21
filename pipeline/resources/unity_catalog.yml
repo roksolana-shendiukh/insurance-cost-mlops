@@ -1,0 +1,14 @@
+resources:
+  schemas:
+    lab6:
+      catalog_name: workspace
+      name: lab6
+      comment: "Lab 6: ML pipeline orchestration, variant 4"
+
+  volumes:
+    data:
+      catalog_name: workspace
+      schema_name: ${resources.schemas.lab6.name}
+      name: data
+      volume_type: MANAGED
+      comment: "Raw files, landing zone, Auto Loader checkpoints, training runs and cache"

@@ -1,0 +1,993 @@
+commit f3e535eeab9c9ac8fb1633c734934c35910b8273
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 09:37
+
+    chore(step-1): add gitignore and README
+
+ .gitignore | 16 ++++++++++++++++
+ README.md  | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+
+commit 87145a24a92b9b73c3f65f9cf417491e859fc80b
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 09:49
+
+    chore(step-1): add requirements
+
+ requirements.txt | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+commit 92de901dfd565e9f25a0db12556cceb1e0cb048d
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 09:51
+
+    feat(step-1): add variant config
+
+ config.yaml   | 72 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/config.py | 10 +++++++++
+ 2 files changed, 82 insertions(+)
+
+commit 03eca71808b1d4e1cccb627596a11518e9a0fa22
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 09:53
+
+    feat(step-1): add logger
+
+ src/logger.py | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+commit 5b89eaac37ff17d04647ce73d49e1fe2f495b890
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:08
+
+    feat(step-1): add bundle skeleton
+
+ databricks.yml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+commit 2262e17aee4eed5a643abaafd6b573daf167f992
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:10
+
+    feat(step-1): add Unity Catalog schema and volume
+
+ databricks.yml              |  3 +++
+ resources/unity_catalog.yml | 14 ++++++++++++++
+ 2 files changed, 17 insertions(+)
+
+commit b376068b4a46128102b6550794b5eee65219f45d
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:36
+
+    refactor(step-1): move bundle into pipeline folder
+
+ pipeline/config.yaml        | 72 +++++++++++++++++++++++++++++++++++++++++++++
+ pipeline/databricks.yml     | 20 +++++++++++++
+ pipeline/requirements.txt   |  6 ++++
+ pipeline/src/config.py      | 10 +++++++
+ pipeline/src/logger.py      | 15 ++++++++++
+ resources/unity_catalog.yml | 14 ---------
+ src/config.py               | 10 -------
+ src/logger.py               | 15 ----------
+ 8 files changed, 123 insertions(+), 39 deletions(-)
+
+commit 3ab7425080cb0570e19e3cca207a84995d507983
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:37
+
+    feat(step-1): add Unity Catalog schema and volume
+
+ config.yaml                          | 72 ------------------------------------
+ databricks.yml                       | 11 ------
+ pipeline/resources/unity_catalog.yml | 14 +++++++
+ requirements.txt                     |  6 ---
+ 4 files changed, 14 insertions(+), 89 deletions(-)
+
+commit 3e3aa3d5574d22d76796158d42a86c7bde242f01
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:49
+
+    feat(step-1): add MLflow experiments and registered model – resources/mlflow.yml
+
+ pipeline/resources/mlflow.yml | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+commit 93cbe870bba471c6a8d3a69bb9e83eb69d0d0b8a
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:49
+
+    feat(step-1): add environment-specific config
+
+ pipeline/config.yaml   | 35 +++++++++++++++++++++++------------
+ pipeline/src/config.py | 26 ++++++++++++++++++++++++--
+ 2 files changed, 47 insertions(+), 14 deletions(-)
+
+commit 8696977fb39bd08705d0b692efc291667bd3dc57
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:54
+
+    docs(step-1): add environments section to README
+
+ README.md | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+commit d9d1380d14f3875548e4c2c0fb941454df8a6952
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:56
+
+    feat(step-2): add raw data loading and cleaning
+
+ pipeline/src/data_prep.py | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+commit fbdcf1fa95e024b2ef4637dc9e84d64b7743842f
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:56
+
+    feat(step-2): add reference and batch split
+
+ pipeline/src/data_prep.py | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+commit b225f1d89ed633c61c5cb86b0990750fb5e6fd36
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:57
+
+    feat(step-2): add prior drift injection
+
+ pipeline/src/data_prep.py | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+commit 89f070a76760d85c667b9597dcde8cab61a2269b
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:57
+
+    feat(step-2): add data schema extraction
+
+ pipeline/src/data_prep.py | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+commit 253a0935a0896d989acb1b817866832b3a7ae37c
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 10:59
+
+    feat(step-2): add data prep notebook
+
+ pipeline/notebooks/02_data_prep.py | 91 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+
+commit 1f9a56a448829477e77d9c0dd61b836403cbf076
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:00
+
+    data(step-2): add reference data schema
+
+ pipeline/data/schema.json | 51 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+
+commit c5a37be78ec02e7ba49f8ceeff563aff6b09526d
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:01
+
+    feat(step-2): add figures path to config
+
+ pipeline/src/config.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit 07011a57fc6f951e789d294c4cd2d4d5fd68707b
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:02
+
+    feat(step-2): add plotting module
+
+ pipeline/src/plots.py | 52 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+
+commit abee019e77ba3f96c0d87a3757550bdca868e0d7
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:03
+
+    feat(step-2): add data profile plot
+
+ pipeline/notebooks/02_data_prep.py | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+commit 7fab13302b1e66dc387d4c40b00b2f114a66beb4
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:03
+
+    docs(step-2): add data profile figure
+
+ pipeline/notebooks/02_data_prep.py  |   4 ++++
+ reports/figures/01_data_profile.png | Bin 0 -> 72574 bytes
+ 2 files changed, 4 insertions(+)
+
+commit c3a54c1e01b1443341fba2c7dda994175c6cf1fe
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:11
+
+    feat(step-3): add feature engineering from Lab 2
+
+ pipeline/src/features.py | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+commit 84fa7a52c9f67f9d9944ec7c02e782691b22bd00
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:11
+
+    feat(step-3): add model pipeline and metrics
+
+ pipeline/src/ml.py | 76 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+
+commit 9251302da197bc21a6b663547db7116c0fb133af
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:12
+
+    feat(step-3): add data validation and drift metrics
+
+ pipeline/src/validation.py | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+commit d0be04254d407028c54162259307a231616e4fc2
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:14
+
+    feat(step-3): add training job tasks
+
+ pipeline/src/monitoring.py              | 26 +++++++++++++++++
+ pipeline/tasks/train_first_candidate.py | 49 +++++++++++++++++++++++++++++++++
+ pipeline/tasks/validate_reference.py    | 40 +++++++++++++++++++++++++++
+ 3 files changed, 115 insertions(+)
+
+commit 1533b249e6ce019f8fb40e302f52670bb78088b8
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:14
+
+    feat(step-3): add training job
+
+ pipeline/resources/training_job.yml | 39 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+commit e034222f0b766b75ee8f0b9c4f030909f457d15d
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:21
+
+    fix: remove unsupported description from MLflow experiments
+
+ pipeline/resources/mlflow.yml | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+commit 118644d63a2fb726db672faa839beaf4551dd4da
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:21
+
+    feat(step-3): add training job
+
+ pipeline/resources/training_job.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit b1a5e77833656df2d5da554205824a5a5f4d20a8
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 11:23
+
+    fix: correct YAML indentation in MLflow resources
+
+ pipeline/resources/mlflow.yml | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+commit 969fa6ae5a651d1d3813bb0f9f0aae237ad5d494
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 13:57
+
+    fix: use serverless environment version 3 for jobs
+
+ pipeline/resources/training_job.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 6e86df3c67acfa24072f0fa3944dd192012718cb
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 14:02
+
+    fix: use numpy and pandas from the serverless environment
+
+ pipeline/requirements.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 2dd757b55f4a05a4cc7e18e6dfb1882743a3de22
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 14:19
+
+    fix: pin numpy below 2 for serverless compatibility
+
+ pipeline/requirements.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit b80b5364062a3a7b031b719613e47e58a81f7569
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 14:24
+
+    fix: pin numpy below 2 for serverless compatibility
+
+ pipeline/requirements.txt | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 36254f6ab6561a91542abb41f1c9d9bb85536e02
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 16:34
+
+    feat(step-3): add range check thresholds to config
+
+ pipeline/config.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+commit d5b6ea769e792c3e7cd6262f1107a396b361e9b7
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   17.12.2026 16:34
+
+    feat(step-3): add range check to data validation
+
+ pipeline/src/validation.py | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+commit 92b6efa9f27a104f89b3ec3a334ba87d643ba5f5
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 08:26
+
+    chore: point bundle and dev config to new workspace
+
+ README.md               | 2 +-
+ pipeline/config.yaml    | 8 ++++----
+ pipeline/databricks.yml | 4 ++--
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+commit cc568c78cd906752094236a97b2a68f4c5cfb6d4
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 08:47
+
+    chore: set explicit dev presets in bundle
+
+ README.md               | 2 +-
+ pipeline/config.yaml    | 8 ++++----
+ pipeline/databricks.yml | 8 ++++++--
+ 3 files changed, 11 insertions(+), 7 deletions(-)
+
+commit 3ee2d2684ba44f0888bae002bab02e5f637d5707
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 08:55
+
+    feat(step-4): add candidate grid and training function
+
+ pipeline/src/ml.py | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+
+commit d4b09de91e9c607b152557ee0306deb647a95a53
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 08:56
+
+    feat(step-4): add MLflow tracking and registry helpers
+
+ pipeline/src/registry.py | 69 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+
+commit 74af0bcd308b6be3c31203a7f42bc3ee277c908e
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 08:58
+
+    feat(step-4): add data preparation task
+
+ pipeline/tasks/prepare_data.py | 65 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+
+commit f3c1ffb026705ddb6a09a358e08bb79dda977020
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 08:59
+
+    feat(step-4): add candidate training task
+
+ pipeline/tasks/train_candidate.py | 47 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+
+commit 260a8068eb93571cf239991b5cee6010e4c81c30
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 08:59
+
+    feat(step-4): add quality gate and registration task
+
+ pipeline/tasks/select_and_register.py | 91 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+
+commit 86adc9cea83ea91a4f7f756f2b14ab137108a5e5
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 09:00
+
+    feat(step-4): add parallel candidate search to training job
+
+ pipeline/resources/training_job.yml     | 49 +++++++++++++++++++++++++++++++--
+ pipeline/tasks/train_first_candidate.py | 49 ---------------------------------
+ 2 files changed, 46 insertions(+), 52 deletions(-)
+
+commit 41d05c0e83467e5f07004b02e825b79e12c11410
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 09:10
+
+    fix: restore integer hyperparameters after task value serialization
+
+ pipeline/tasks/train_candidate.py | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+commit ff0ae18594b29a95c51c9060d4e954b93f7bc7a8
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 09:27
+
+    feat(step-4): add training report notebook
+
+ pipeline/notebooks/04_training_report.py | 99 ++++++++++++++++++++++++++++++++
+ pipeline/src/plots.py                    | 16 ++++++
+ 2 files changed, 115 insertions(+)
+
+commit 1559f82fcdb45b0cc66ec5a16010146af1e22232
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 09:33
+
+    fix: shorten parameter labels on grid search plot
+
+ pipeline/notebooks/04_training_report.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+commit d3d16c91839650ba2fa2dd2394051747de0a937c
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 09:34
+
+    docs(step-4): add grid search results
+
+ reports/figures/02_grid_search.png | Bin 0 -> 39427 bytes
+ reports/grid_results.csv           |   8 ++++++++
+ reports/mlflow_runs.csv            |   9 +++++++++
+ 3 files changed, 17 insertions(+)
+
+commit 0dfc46ec086763e6468808b7b619ce0c74807332
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:01
+
+    docs(step-5): add forecast
+
+ README.md | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+commit 1e731c32599abf476f2c49707638a5bb9cc730f1
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:07
+
+    feat(step-6): add reliability experiment settings
+
+ pipeline/config.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+commit 4fb043a2ea1f4b8f552db91f3100a0b43f341572
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:08
+
+    feat(step-6): add retry helper
+
+ pipeline/src/reliability.py | 66 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+
+commit 04740e0bc43a21c31d05e44e9c039cd8aae5af40
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:10
+
+    feat(step-6): add training cache
+
+ pipeline/config.yaml        |  1 +
+ pipeline/src/config.py      |  1 +
+ pipeline/src/reliability.py | 55 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 57 insertions(+)
+
+commit ea2f148c8910425a05ff792be3660d6589d72ce9
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:11
+
+    feat(step-6): add job run timeline
+
+ pipeline/config.yaml        |  2 ++
+ pipeline/src/reliability.py | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+
+commit 7b7909995acecb6e0a64c38f0445329495b31fe8
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:12
+
+    feat(step-6): add reliability plots
+
+ pipeline/src/plots.py | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+
+commit 59adc7c912a1dce8ecf43619df0b4695b8fce467
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:15
+
+    feat(step-6): add reliability notebook
+
+ pipeline/notebooks/06_reliability.py | 102 +++++++++++++++++++++++++++++++++++
+ reports/cache_runs.csv               |   5 ++
+ reports/chaos_runs.csv               |  81 ++++++++++++++++++++++++++++
+ reports/figures/03_retries.png       | Bin 0 -> 54645 bytes
+ reports/figures/04_cache.png         | Bin 0 -> 37513 bytes
+ reports/figures/05_gantt.png         | Bin 0 -> 58308 bytes
+ 6 files changed, 188 insertions(+)
+
+commit 2c4c7f270872a60d1da0cb6a487275dce7b8cb02
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:18
+
+    fix: clear training cache before the cache experiment
+
+ pipeline/src/reliability.py    |   4 +-
+ reports/cache_runs.csv         |   8 +--
+ reports/chaos_runs.csv         | 160 ++++++++++++++++++++---------------------
+ reports/figures/03_retries.png | Bin 54645 -> 54570 bytes
+ reports/figures/04_cache.png   | Bin 37513 -> 41127 bytes
+ 5 files changed, 87 insertions(+), 85 deletions(-)
+
+commit 84759ba8a6d907baf00f062626e6432e3d1d31a8
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:27
+
+    feat(step-6): add flaky step task
+
+ pipeline/resources/chaos_job.yml | 43 ++++++++++++++++++++++++++++++++++++++++
+ pipeline/tasks/flaky_step.py     | 19 ++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+
+commit 2bf4beab1e1bf93a58f1d69830e5be6cce75ee8c
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:55
+
+    feat(step-7): add batch inference and monitoring logic
+
+ pipeline/src/inference.py | 190 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 190 insertions(+)
+
+commit 0d9510ed870e67d921639e6d40593f87eac682c5
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 10:56
+
+    feat(step-7): add batch inference task
+
+ pipeline/tasks/process_batch.py | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+commit fe878d95207d863188c86d2113869c6735a1e8f9
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 11:00
+
+    fix(step-7): resolve task path without __file__ on serverless
+
+ pipeline/resources/inference_job.yml | 34 ++++++++++++++++++++++++++++++++++
+ pipeline/tasks/process_batch.py      |  6 +++++-
+ 2 files changed, 39 insertions(+), 1 deletion(-)
+
+commit 5831b65f838dc7e97e0bcc53acde616402ab1b47
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 11:04
+
+    fix(step-7): add batch file pattern to config
+
+ pipeline/config.yaml | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 1ff677e773c94272f3236d59e58558489b9c490f
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 11:07
+
+    fix(step-7): match inference to existing src signatures
+
+ pipeline/src/inference.py | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+commit 19cf3e60647abf39c841617e711b9652a2804382
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 11:36
+
+    feat(step-7): add monitoring plot
+
+ pipeline/src/plots.py | 54 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+
+commit a565b133adc19173d029d4b276fcbf3b008b30d9
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 11:37
+
+    feat(step-7): add monitoring simulation notebook
+
+ pipeline/notebooks/07_monitoring.py | 96 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 96 insertions(+)
+
+commit 068d73845279491d2da3a8b19cec6c69f6bda6b9
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 11:39
+
+    fix(step-7): wrap figure path in Path
+
+ pipeline/notebooks/07_monitoring.py | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+commit f87f194d94286ab60d2f75248fcb17304cf9dbee
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   18.12.2026 11:41
+
+    docs(step-7): add monitoring results
+
+ reports/figures/06_monitoring.png | Bin 0 -> 127589 bytes
+ reports/monitoring_static.csv     |   6 ++++++
+ 2 files changed, 6 insertions(+)
+
+commit 4b0ae5f47211b5e70a71ce45533b8b01af0ac1bc
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 07:29
+
+    feat(step-8): register challenger for manual approval and log data version
+
+ pipeline/config.yaml      |  2 +-
+ pipeline/src/inference.py |  3 +-
+ pipeline/src/registry.py  | 72 +++++++++++++++++++++++++++++++++++++++++++++--
+ 3 files changed, 73 insertions(+), 4 deletions(-)
+
+commit 7019c92bf515da9ab13f016af03f377c1b55525a
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 07:50
+
+    fix(step-8): add challenger branch to select_and_register
+
+ pipeline/resources/promote_job.yml    | 36 +++++++++++++++++++++++++++
+ pipeline/tasks/promote.py             | 43 ++++++++++++++++++++++++++++++++
+ pipeline/tasks/select_and_register.py | 46 +++++++++++++++++++++++++----------
+ 3 files changed, 112 insertions(+), 13 deletions(-)
+
+commit aec90b1a22dbdba7d43397207cebe118b4c0efc2
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 07:57
+
+    feat(step-8): trigger retraining on alert
+
+ pipeline/resources/inference_job.yml | 26 ++++++++++++++++++++++++++
+ pipeline/tasks/process_batch.py      | 15 +++++++++++----
+ 2 files changed, 37 insertions(+), 4 deletions(-)
+
+commit 122f006f471329db20c1809e1c6e0b5a45d22215
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 08:35
+
+    feat(step-8): add retrain report notebook
+
+ pipeline/notebooks/08_retrain.py | 125 +++++++++++++++++++++++++++++++++++++++
+ pipeline/src/plots.py            |  39 ++++++++++++
+ 2 files changed, 164 insertions(+)
+
+commit 337a5e4e013184355b03a6f8a7908b9a415893d9
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 08:40
+
+    docs(step-8): add retrain results
+
+ pipeline/notebooks/08_retrain.py      |   4 ++++
+ reports/figures/07_retrain_effect.png | Bin 0 -> 98093 bytes
+ reports/mlflow_runs.csv               |  34 +++++++++++++++++++++++++---------
+ reports/monitoring_retrain.csv        |   6 ++++++
+ 4 files changed, 35 insertions(+), 9 deletions(-)
+
+commit d11949892e405037bed09343355c291166caec5f
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 08:42
+
+    feat(step-8): add retry backoff experiment
+
+ pipeline/config.yaml                | 17 ++++++++-
+ pipeline/notebooks/08_experiment.py | 47 +++++++++++++++++++++++++
+ pipeline/src/experiment.py          | 70 +++++++++++++++++++++++++++++++++++++
+ pipeline/src/plots.py               | 59 +++++++++++++++++++++++++++++++
+ 4 files changed, 192 insertions(+), 1 deletion(-)
+
+commit 6d38ba3983368b1148eaad3195d87c6e3c6c42fd
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 08:45
+
+    docs(step-8): add experiment results
+
+ pipeline/notebooks/08_experiment.py |   4 ++++
+ reports/e3_runs.csv                 |  41 ++++++++++++++++++++++++++++++++++++
+ reports/e3_summary.csv              |   3 +++
+ reports/figures/08_experiment.png   | Bin 0 -> 93092 bytes
+ 4 files changed, 48 insertions(+)
+
+commit 311f62a474209d6c464fbc46c2aecd5185105f98
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 09:05
+
+    docs(step-9): add incident analysis and conclusions
+
+ README.md | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+commit 948b45295b1df0f762adbba3b0c4d755f8aadb0e
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 09:12
+
+    docs(step-10): add component diagram
+
+ docs/uml_components.puml | 90 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 90 insertions(+)
+
+commit b440a96bcc49d13fc96d7af75dc5972018819306
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 09:13
+
+    docs(step-10): add activity diagram
+
+ docs/uml_activity.puml | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+
+commit 183c6ded48e0718d9a6b5124e408f20749dd9b99
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 09:18
+
+    docs(step-10): simplify component diagram
+
+ docs/uml_components.puml | 123 +++++++++++++++++++----------------------------
+ 1 file changed, 50 insertions(+), 73 deletions(-)
+
+commit 3ee76c6887d6a790dc0b00cc0baae2ed49e7cccb
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 09:21
+
+    feat(step-10): add git timeline script
+
+ pipeline/src/git_timeline.py | 65 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+
+commit ddde82f49f3391c22af9710b9a70ef6efc13be06
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   19.12.2026 09:23
+
+    docs(step-10): add git history and timeline
+
+ reports/figures/09_git_timeline.png | Bin 0 -> 72038 bytes
+ reports/git_history.txt             |  78 ++++
+ reports/git_log_stat.txt            | 747 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 825 insertions(+)
+
+commit 1d8c4a96cf07372b3331aa6fe73b7c734abdb505
+Author: claude579339@gmail.com <claude579339@gmail.com>
+Date:   20.12.2026 08:01
+
+    docs(step-10): update git history and timeline
+
+ reports/figures/09_git_timeline.png | Bin 72038 -> 72907 bytes
+ reports/git_history.txt             |   3 ++-
+ reports/git_log_stat.txt            |  11 +++++++++++
+ 3 files changed, 13 insertions(+), 1 deletion(-)
+
+commit a8c3bf9f92cb61b9752a1433483b27e7b84d5719
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:09
+
+    feat(step-1): add lakehouse tables to config
+
+ pipeline/config.yaml   | 17 +++++++++++++++++
+ pipeline/src/config.py |  6 ++++++
+ 2 files changed, 23 insertions(+)
+
+commit 79b841c8d161358524decca375b2c7c7eb46efc1
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:10
+
+    feat(step-1): add Delta and Auto Loader helpers
+
+ pipeline/src/lakehouse.py | 110 ++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
+
+commit 91a0710dced6307cf9356b7ff34112a9aa1699d1
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:12
+
+    refactor(step-2): build bronze and silver tables
+
+ pipeline/notebooks/02_data_prep.py | 51 ++++++++++++++++++++++++++------------
+ pipeline/src/data_prep.py          | 35 ++++++++++++++++++++++----
+ pipeline/src/lakehouse.py          |  5 +++-
+ 3 files changed, 69 insertions(+), 22 deletions(-)
+
+commit 76cc5f269320cc53487d79c85dd4536d598c9f5b
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:21
+
+    fix(step-1): poll Auto Loader query with a timeout
+
+ pipeline/config.yaml      |  1 +
+ pipeline/src/lakehouse.py | 14 ++++++++++++--
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+commit 43703001be3f1fffbc08e55c420794117518026c
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:24
+
+    fix(step-1): skip Auto Loader when there are no new files
+
+ pipeline/src/lakehouse.py | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+commit 03877f2df2d1e775e15801bc091f9964f394ceae
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:27
+
+    feat(step-3): add DQX checks and quarantine rules
+
+ pipeline/config.yaml               |  6 +++
+ pipeline/notebooks/02_data_prep.py | 29 ++++++++++--
+ pipeline/requirements.txt          |  3 +-
+ pipeline/src/quality.py            | 96 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 130 insertions(+), 4 deletions(-)
+
+commit 8769849ccfb734ccacbfdd0e4398db956a4b3b89
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:30
+
+    refactor(step-4): train on silver tables
+
+ pipeline/data/dq_checks.yml           | 105 ++++++++++++++++++++++++++++++++++
+ pipeline/src/registry.py              |   1 +
+ pipeline/tasks/prepare_data.py        |  30 +++++++---
+ pipeline/tasks/select_and_register.py |  11 ++--
+ pipeline/tasks/validate_reference.py  |  27 +++++----
+ 5 files changed, 152 insertions(+), 22 deletions(-)
+
+commit 4a75fae055c22b179879062952fae7e63125605a
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:33
+
+    refactor(step-7): lakehouse batch inference
+
+ pipeline/resources/inference_job.yml |  12 ++-
+ pipeline/src/inference.py            | 189 +++++++++++++++++++++--------------
+ pipeline/tasks/ingest_batches.py     |  28 ++++++
+ 3 files changed, 153 insertions(+), 76 deletions(-)
+
+commit 8566ff047116810d05bc2836a151a0b0b0cebc5a
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:38
+
+    fix(step-2): keep the source column order in the data contract
+
+ pipeline/config.yaml      | 1 +
+ pipeline/src/data_prep.py | 5 ++---
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 8de769d4885e1eefc58382d1cd789866af935713
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 08:55
+
+    docs(step-7): rerun static monitoring on lakehouse tables
+
+ pipeline/notebooks/07_monitoring.py | 3 +++
+ 1 file changed, 3 insertions(+)
+
+commit 7e92d98d01b2cf7561a4a5c44a713f40b5ded60e
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 09:08
+
+    chore: remove file-based storage and schema.json
+
+ pipeline/config.yaml                 |  8 ------
+ pipeline/data/schema.json            | 51 ------------------------------------
+ pipeline/notebooks/02_data_prep.py   | 29 +++-----------------
+ pipeline/notebooks/07_monitoring.py  |  9 +++++++
+ pipeline/resources/unity_catalog.yml |  2 +-
+ pipeline/src/config.py               |  6 -----
+ pipeline/src/data_prep.py            | 19 --------------
+ pipeline/src/quality.py              |  4 +++
+ pipeline/src/reliability.py          |  4 ++-
+ pipeline/src/validation.py           | 46 --------------------------------
+ pipeline/tasks/validate_reference.py |  3 +--
+ 11 files changed, 22 insertions(+), 159 deletions(-)
+
+commit 9bf9203294b452161655b22d4e5d233c85773c00
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 09:15
+
+    feat(step-7): add rescued data check, reconciliation, run id and volume metrics
+
+ pipeline/notebooks/07_monitoring.py  |   9 --
+ pipeline/resources/inference_job.yml |   2 +
+ pipeline/src/inference.py            | 125 ++++++++++++++++++---------
+ pipeline/src/lakehouse.py            |   6 +-
+ pipeline/src/quality.py              |  22 +++--
+ pipeline/tasks/process_batch.py      |   3 +-
+ reports/cache_runs.csv               |   8 +-
+ reports/chaos_runs.csv               | 160 +++++++++++++++++------------------
+ reports/figures/03_retries.png       | Bin 54570 -> 54606 bytes
+ reports/figures/04_cache.png         | Bin 41127 -> 36906 bytes
+ reports/figures/05_gantt.png         | Bin 58308 -> 56945 bytes
+ 11 files changed, 190 insertions(+), 145 deletions(-)
+
+commit 403db430364818946fedcbdf7090761903af1510
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 09:25
+
+    feat(step-7): notify on job failure and long runs
+
+ pipeline/resources/inference_job.yml | 10 ++++++++++
+ pipeline/resources/promote_job.yml   | 10 ++++++++++
+ pipeline/resources/training_job.yml  | 10 ++++++++++
+ 3 files changed, 30 insertions(+)
+
+commit 290ad5702cfdfcc0457ebcdee8c50893d8ea1635
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 09:28
+
+    feat(step-7): move job alert settings to bundle variables
+
+ pipeline/databricks.yml              | 13 +++++++++++++
+ pipeline/resources/inference_job.yml |  6 +++---
+ pipeline/resources/promote_job.yml   |  6 +++---
+ pipeline/resources/training_job.yml  |  6 +++---
+ 4 files changed, 22 insertions(+), 9 deletions(-)
+
+commit af18f65363f108d7795fd2866b90415115bed013
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 09:41
+
+    chore: pin databricks-labs-dqx 0.17.2
+
+ pipeline/requirements.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ae1d1f081b2d20123d8368f6bf17d6fe9501692b
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 10:05
+
+    refactor: keep bronze as raw strings, split client gold from ops tables
+
+ pipeline/config.yaml               |  5 ++--
+ pipeline/notebooks/02_data_prep.py | 12 ++++-----
+ pipeline/src/inference.py          | 53 +++++++++++++++++++-------------------
+ pipeline/src/lakehouse.py          |  8 +++++-
+ pipeline/src/quality.py            | 37 +++++++++++++++++++++-----
+ 5 files changed, 73 insertions(+), 42 deletions(-)
+
+commit 8549723833f16cda7591da3617fd8071aa66a38c
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 10:18
+
+    fix(step-1): count Auto Loader rows from the table
+
+ pipeline/src/lakehouse.py | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+commit e71343647cdac91f8f5275fddacd4ef4ab5e8678
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 11:47
+
+    docs: describe lakehouse architecture in README
+
+ README.md | 80 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 73 insertions(+), 7 deletions(-)
+
+commit bafbfb836c6280549cbfc42750313a344f11af38
+Author: roksolana-shendiukh <roksolana.shendiukh@gmail.com>
+Date:   20.12.2026 11:52
+
+    docs(step-10): update UML diagrams for lakehouse
+
+ docs/uml_activity.puml   |  88 +++++++++++++++++++-------------------
+ docs/uml_components.puml | 107 +++++++++++++++++++++++++++--------------------
+ 2 files changed, 106 insertions(+), 89 deletions(-)
+
+commit a1fbfbf53924d65f6377b7b64add2716e27b53f2
+Merge: 1d8c4a9 bafbfb8
+Author: Roksolana Shendiukh <130755509+roksolana-shendiukh@users.noreply.github.com>
+Date:   20.12.2026 14:00
+
+    Merge pull request #1 from roksolana-shendiukh/lakehouse
+    
+    Lakehouse architecture: Delta tables, Auto Loader, DQX, monitoring

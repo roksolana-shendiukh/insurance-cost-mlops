@@ -1,0 +1,105 @@
+- check:
+    function: is_not_null
+    arguments:
+      column: age
+  name: age_is_null
+  criticality: error
+- check:
+    function: is_in_range
+    arguments:
+      column: age
+      min_limit: -5.0
+      max_limit: 87.0
+  name: age_isnt_in_range
+  criticality: error
+- check:
+    function: is_not_null
+    arguments:
+      column: bmi
+  name: bmi_is_null
+  criticality: error
+- check:
+    function: is_in_range
+    arguments:
+      column: bmi
+      min_limit: -2.0
+      max_limit: 66.0
+  name: bmi_isnt_in_range
+  criticality: error
+- check:
+    function: is_not_null
+    arguments:
+      column: children
+  name: children_is_null
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: children
+      allowed:
+      - 5
+      - 4
+      - 1
+      - 2
+      - 3
+      - 0
+  name: children_other_value
+  criticality: error
+- check:
+    function: is_in_range
+    arguments:
+      column: children
+      min_limit: -2.5
+      max_limit: 7.5
+  name: children_isnt_in_range
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: sex
+      trim_strings: true
+  name: sex_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: sex
+      allowed:
+      - '''female'''
+      - '''male'''
+  name: sex_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: smoker
+      trim_strings: true
+  name: smoker_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: smoker
+      allowed:
+      - '''yes'''
+      - '''no'''
+  name: smoker_other_value
+  criticality: error
+- check:
+    function: is_not_null_and_not_empty
+    arguments:
+      column: region
+      trim_strings: true
+  name: region_is_null_or_empty
+  criticality: error
+- check:
+    function: is_in_list
+    arguments:
+      column: region
+      allowed:
+      - '''northeast'''
+      - '''southwest'''
+      - '''southeast'''
+      - '''northwest'''
+  name: region_other_value
+  criticality: error

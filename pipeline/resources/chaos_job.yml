@@ -1,0 +1,43 @@
+resources:
+  jobs:
+    chaos_job:
+      name: chaos-v4
+      description: "Three flaky steps with native Lakeflow Jobs retries"
+
+      parameters:
+        - name: fail_rate
+          default: "0.1"
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "3"
+
+      tasks:
+        - task_key: step1
+          environment_key: default
+          max_retries: 2
+          min_retry_interval_millis: 5000
+          spark_python_task:
+            python_file: ../tasks/flaky_step.py
+            parameters: [--name, step1, --fail-rate, "{{job.parameters.fail_rate}}"]
+
+        - task_key: step2
+          depends_on:
+            - task_key: step1
+          environment_key: default
+          max_retries: 2
+          min_retry_interval_millis: 5000
+          spark_python_task:
+            python_file: ../tasks/flaky_step.py
+            parameters: [--name, step2, --fail-rate, "{{job.parameters.fail_rate}}"]
+
+        - task_key: step3
+          depends_on:
+            - task_key: step2
+          environment_key: default
+          max_retries: 2
+          min_retry_interval_millis: 5000
+          spark_python_task:
+            python_file: ../tasks/flaky_step.py
+            parameters: [--name, step3, --fail-rate, "{{job.parameters.fail_rate}}"]

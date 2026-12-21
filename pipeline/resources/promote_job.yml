@@ -1,0 +1,46 @@
+resources:
+  jobs:
+    promote_job:
+      name: promote-v4
+      email_notifications:
+        on_failure:
+          - ${var.alert_email}
+        on_duration_warning_threshold_exceeded:
+          - ${var.alert_email}
+      health:
+        rules:
+          - metric: RUN_DURATION_SECONDS
+            op: GREATER_THAN
+            value: ${var.promote_max_seconds}
+      description: "Human approval: approve or reject the challenger with a comment"
+      max_concurrent_runs: 1
+
+      parameters:
+        - name: version
+          default: ""
+        - name: approve
+          default: "false"
+        - name: comment
+          default: ""
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "3"
+            dependencies:
+              - -r ${workspace.file_path}/requirements.txt
+
+      tasks:
+        - task_key: promote
+          environment_key: default
+          spark_python_task:
+            python_file: ../tasks/promote.py
+            parameters:
+              - --target
+              - ${bundle.target}
+              - --version
+              - "{{job.parameters.version}}"
+              - --approve
+              - "{{job.parameters.approve}}"
+              - --comment
+              - "{{job.parameters.comment}}"

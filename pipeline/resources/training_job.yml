@@ -1,0 +1,92 @@
+resources:
+  jobs:
+    training_job:
+      name: training-v4
+      email_notifications:
+        on_failure:
+          - ${var.alert_email}
+        on_duration_warning_threshold_exceeded:
+          - ${var.alert_email}
+      health:
+        rules:
+          - metric: RUN_DURATION_SECONDS
+            op: GREATER_THAN
+            value: ${var.training_max_seconds}
+      description: "Training flow: validate data, train candidates in parallel, quality gate and registry"
+
+      parameters:
+        - name: reference_path
+          default: ""
+        - name: upto_batch
+          default: "0"
+        - name: search
+          default: "true"
+
+      environments:
+        - environment_key: default
+          spec:
+            environment_version: "3"
+            dependencies:
+              - -r ${workspace.file_path}/requirements.txt
+
+      tasks:
+        - task_key: validate_reference
+          environment_key: default
+          spark_python_task:
+            python_file: ../tasks/validate_reference.py
+            parameters:
+              - --target
+              - ${bundle.target}
+              - --reference-path
+              - "{{job.parameters.reference_path}}"
+
+        - task_key: prepare_data
+          depends_on:
+            - task_key: validate_reference
+          environment_key: default
+          spark_python_task:
+            python_file: ../tasks/prepare_data.py
+            parameters:
+              - --target
+              - ${bundle.target}
+              - --reference-path
+              - "{{job.parameters.reference_path}}"
+              - --upto-batch
+              - "{{job.parameters.upto_batch}}"
+              - --search
+              - "{{job.parameters.search}}"
+              - --run-id
+              - "{{job.run_id}}"
+
+        - task_key: train_candidates
+          depends_on:
+            - task_key: prepare_data
+          for_each_task:
+            inputs: "{{tasks.prepare_data.values.candidates}}"
+            concurrency: 4
+            task:
+              task_key: train_candidate
+              environment_key: default
+              spark_python_task:
+                python_file: ../tasks/train_candidate.py
+                parameters:
+                  - --target
+                  - ${bundle.target}
+                  - --candidate
+                  - "{{input}}"
+                  - --run-dir
+                  - "{{tasks.prepare_data.values.run_dir}}"
+
+        - task_key: select_and_register
+          depends_on:
+            - task_key: train_candidates
+          environment_key: default
+          spark_python_task:
+            python_file: ../tasks/select_and_register.py
+            parameters:
+              - --target
+              - ${bundle.target}
+              - --run-dir
+              - "{{tasks.prepare_data.values.run_dir}}"
+              - --upto-batch
+              - "{{job.parameters.upto_batch}}"

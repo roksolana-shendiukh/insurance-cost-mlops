@@ -1,0 +1,127 @@
+project:
+  variant: 4
+  surname: "shendiukh"
+  dataset: "mirichoi0218/insurance"
+  seed: 4
+
+environments:
+  dev:
+    job_prefix: "[dev shendiukh] "
+    schema: "dev_shendiukh_lab6"
+    experiment: "/Shared/[dev shendiukh] lab6-v4-shendiukh"
+    monitoring_experiment: "/Shared/[dev shendiukh] lab6-v4-shendiukh-monitoring"
+    model_name: "workspace.dev_shendiukh_lab6.dev_shendiukh_lab6_v4_shendiukh"
+  prod:
+    job_prefix: ""
+    schema: "lab6"
+    experiment: "/Shared/lab6-v4-shendiukh"
+    monitoring_experiment: "/Shared/lab6-v4-shendiukh-monitoring"
+    model_name: "workspace.lab6.lab6_v4_shendiukh"
+
+storage:
+  catalog: "workspace"
+  volume: "data"
+  raw_file: "raw/insurance.csv"
+  batch_file: "batch_{b:02d}.csv"
+  cache_dir: "cache"
+
+data:
+  target: "charges"
+  columns: ["age", "sex", "bmi", "children", "smoker", "region", "charges"]
+  types: {age: "int", sex: "string", bmi: "double", children: "int", smoker: "string", region: "string", charges: "double"}
+  task: "regression"
+  drop_cols: []
+  ref_frac: 0.4
+  n_batches: 5
+
+features:
+  numeric: ["age", "bmi", "children"]
+  categorical: ["sex", "smoker", "region"]
+  obesity_threshold: 30.0
+
+validation:
+  valid_ranges:
+    age: [18, 100]
+    bmi: [10, 70]
+    children: [0, 10]
+    charges: [0, null]
+  range_margin: 0.5
+  max_invalid_share: 0.05
+
+drift:
+  kind: "prior"
+  feature: "smoker"
+  value: "yes"
+  start: 3
+  step: 0.3
+
+training:
+  metric: "mae"
+  gate: 0.3
+  margin: 0.01
+  approval: "manual"
+  models:
+    ridge:
+      log_target: false
+      params:
+        alpha: [0.1, 1.0, 10.0]
+    rf:
+      log_target: true
+      params:
+        n_estimators: [300, 500]
+        max_depth: [8, 10]
+
+reliability:
+  fail_rate: 0.1
+  k_steps: 3
+  runs_per_setting: 20
+  retries: [0, 1, 2, 3]
+  retry_delay_seconds: 0.2
+  step_seconds: 0.05
+
+monitoring:
+  psi_threshold: 0.2
+  psi_bins: 10
+  no_drift_cols: []
+  degradation: 0.10
+
+logging:
+  level: "INFO"
+
+experiment:
+  name: E3
+  recover_after_seconds: 5.0
+  runs_per_setting: 20
+  max_retries: 10
+  settings:
+    fixed:
+      delay: 1.0
+      backoff: 1.0
+      jitter: 0.0
+    exponential:
+      delay: 1.0
+      backoff: 2.0
+      jitter: 0.5
+
+lakehouse:
+  raw_dir: "raw"
+  batches_landing: "landing/batches"
+  batch_id_pattern: "batch_(\\d+)\\.csv"
+  checkpoints_dir: "_checkpoints"
+  ingest_timeout_seconds: 300
+  tables:
+    bronze_raw: "bronze_insurance_raw"
+    bronze_batches: "bronze_batches"
+    silver_clean: "silver_insurance_clean"
+    silver_reference: "silver_reference"
+    silver_batches: "silver_batches"
+    silver_quarantine: "silver_quarantine"
+    ops_batch_status: "ops_batch_status"
+    gold_predictions: "gold_predictions"
+    ops_monitoring: "ops_monitoring_metrics"
+
+quality:
+  checks_path: "data/dq_checks.yml"
+  profile_options:
+    sample_fraction: 1.0
+    remove_outliers: false

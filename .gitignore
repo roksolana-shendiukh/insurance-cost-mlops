@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local environment and secrets
+.venv/
+.env
+
+# Databricks bundle local state
+.databricks/
+
+# Data and model artifacts live in Unity Catalog Volumes
+data/raw/
+data/predictions/
+*.joblib

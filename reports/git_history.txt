@@ -1,0 +1,100 @@
+f3e535e 2026-12-17 11:37 +     0 min  chore(step-1): add gitignore and README
+87145a2 2026-12-17 11:49 +    12 min  chore(step-1): add requirements
+92de901 2026-12-17 11:51 +    15 min  feat(step-1): add variant config
+03eca71 2026-12-17 11:53 +    16 min  feat(step-1): add logger
+5b89eaa 2026-12-17 12:08 +    31 min  feat(step-1): add bundle skeleton
+2262e17 2026-12-17 12:10 +    33 min  feat(step-1): add Unity Catalog schema and volume
+b376068 2026-12-17 12:36 +    60 min  refactor(step-1): move bundle into pipeline folder
+3ab7425 2026-12-17 12:37 +    60 min  feat(step-1): add Unity Catalog schema and volume
+3e3aa3d 2026-12-17 12:49 +    72 min  feat(step-1): add MLflow experiments and registered model – resources/mlflow.yml
+93cbe87 2026-12-17 12:49 +    72 min  feat(step-1): add environment-specific config
+8696977 2026-12-17 12:54 +    77 min  docs(step-1): add environments section to README
+d9d1380 2026-12-17 12:56 +    79 min  feat(step-2): add raw data loading and cleaning
+fbdcf1f 2026-12-17 12:56 +    80 min  feat(step-2): add reference and batch split
+b225f1d 2026-12-17 12:57 +    80 min  feat(step-2): add prior drift injection
+89f070a 2026-12-17 12:57 +    81 min  feat(step-2): add data schema extraction
+253a093 2026-12-17 12:59 +    82 min  feat(step-2): add data prep notebook
+1f9a56a 2026-12-17 13:00 +    83 min  data(step-2): add reference data schema
+c5a37be 2026-12-17 13:01 +    85 min  feat(step-2): add figures path to config
+07011a5 2026-12-17 13:02 +    85 min  feat(step-2): add plotting module
+abee019 2026-12-17 13:03 +    86 min  feat(step-2): add data profile plot
+7fab133 2026-12-17 13:03 +    87 min  docs(step-2): add data profile figure
+c3a54c1 2026-12-17 13:11 +    94 min  feat(step-3): add feature engineering from Lab 2
+84fa7a5 2026-12-17 13:11 +    95 min  feat(step-3): add model pipeline and metrics
+9251302 2026-12-17 13:12 +    96 min  feat(step-3): add data validation and drift metrics
+d0be042 2026-12-17 13:14 +    97 min  feat(step-3): add training job tasks
+1533b24 2026-12-17 13:14 +    97 min  feat(step-3): add training job
+e034222 2026-12-17 13:21 +   104 min  fix: remove unsupported description from MLflow experiments
+118644d 2026-12-17 13:21 +   105 min  feat(step-3): add training job
+b1a5e77 2026-12-17 13:23 +   107 min  fix: correct YAML indentation in MLflow resources
+969fa6a 2026-12-17 15:57 +   260 min  fix: use serverless environment version 3 for jobs
+6e86df3 2026-12-17 16:02 +   265 min  fix: use numpy and pandas from the serverless environment
+2dd757b 2026-12-17 16:19 +   282 min  fix: pin numpy below 2 for serverless compatibility
+b80b536 2026-12-17 16:24 +   287 min  fix: pin numpy below 2 for serverless compatibility
+36254f6 2026-12-17 18:34 +   417 min  feat(step-3): add range check thresholds to config
+d5b6ea7 2026-12-17 18:34 +   417 min  feat(step-3): add range check to data validation
+92b6efa 2026-12-18 10:26 +  1369 min  chore: point bundle and dev config to new workspace
+cc568c7 2026-12-18 10:47 +  1391 min  chore: set explicit dev presets in bundle
+3ee2d26 2026-12-18 10:55 +  1398 min  feat(step-4): add candidate grid and training function
+d4b09de 2026-12-18 10:56 +  1399 min  feat(step-4): add MLflow tracking and registry helpers
+74af0bc 2026-12-18 10:58 +  1401 min  feat(step-4): add data preparation task
+f3c1ffb 2026-12-18 10:59 +  1402 min  feat(step-4): add candidate training task
+260a806 2026-12-18 10:59 +  1402 min  feat(step-4): add quality gate and registration task
+86adc9c 2026-12-18 11:00 +  1403 min  feat(step-4): add parallel candidate search to training job
+41d05c0 2026-12-18 11:10 +  1413 min  fix: restore integer hyperparameters after task value serialization
+ff0ae18 2026-12-18 11:27 +  1430 min  feat(step-4): add training report notebook
+1559f82 2026-12-18 11:33 +  1436 min  fix: shorten parameter labels on grid search plot
+d3d16c9 2026-12-18 11:34 +  1437 min  docs(step-4): add grid search results
+0dfc46e 2026-12-18 12:01 +  1465 min  docs(step-5): add forecast
+1e731c3 2026-12-18 12:07 +  1470 min  feat(step-6): add reliability experiment settings
+4fb043a 2026-12-18 12:08 +  1471 min  feat(step-6): add retry helper
+04740e0 2026-12-18 12:10 +  1474 min  feat(step-6): add training cache
+ea2f148 2026-12-18 12:11 +  1475 min  feat(step-6): add job run timeline
+7b79099 2026-12-18 12:12 +  1475 min  feat(step-6): add reliability plots
+59adc7c 2026-12-18 12:15 +  1479 min  feat(step-6): add reliability notebook
+2c4c7f2 2026-12-18 12:18 +  1481 min  fix: clear training cache before the cache experiment
+84759ba 2026-12-18 12:27 +  1490 min  feat(step-6): add flaky step task
+2bf4bea 2026-12-18 12:55 +  1519 min  feat(step-7): add batch inference and monitoring logic
+0d9510e 2026-12-18 12:56 +  1519 min  feat(step-7): add batch inference task
+fe878d9 2026-12-18 13:00 +  1523 min  fix(step-7): resolve task path without __file__ on serverless
+5831b65 2026-12-18 13:04 +  1527 min  fix(step-7): add batch file pattern to config
+1ff677e 2026-12-18 13:07 +  1530 min  fix(step-7): match inference to existing src signatures
+19cf3e6 2026-12-18 13:36 +  1559 min  feat(step-7): add monitoring plot
+a565b13 2026-12-18 13:37 +  1560 min  feat(step-7): add monitoring simulation notebook
+068d738 2026-12-18 13:39 +  1563 min  fix(step-7): wrap figure path in Path
+f87f194 2026-12-18 13:41 +  1564 min  docs(step-7): add monitoring results
+4b0ae5f 2026-12-19 09:29 +  2752 min  feat(step-8): register challenger for manual approval and log data version
+7019c92 2026-12-19 09:50 +  2773 min  fix(step-8): add challenger branch to select_and_register
+aec90b1 2026-12-19 09:57 +  2780 min  feat(step-8): trigger retraining on alert
+122f006 2026-12-19 10:35 +  2818 min  feat(step-8): add retrain report notebook
+337a5e4 2026-12-19 10:40 +  2823 min  docs(step-8): add retrain results
+d119498 2026-12-19 10:42 +  2826 min  feat(step-8): add retry backoff experiment
+6d38ba3 2026-12-19 10:45 +  2828 min  docs(step-8): add experiment results
+311f62a 2026-12-19 11:05 +  2848 min  docs(step-9): add incident analysis and conclusions
+948b452 2026-12-19 11:12 +  2855 min  docs(step-10): add component diagram
+b440a96 2026-12-19 11:13 +  2856 min  docs(step-10): add activity diagram
+183c6de 2026-12-19 11:18 +  2862 min  docs(step-10): simplify component diagram
+3ee76c6 2026-12-19 11:21 +  2864 min  feat(step-10): add git timeline script
+ddde82f 2026-12-19 11:23 +  2866 min  docs(step-10): add git history and timeline
+1d8c4a9 2026-12-20 10:01 +  4225 min  docs(step-10): update git history and timeline
+a8c3bf9 2026-12-20 10:09 +  4232 min  feat(step-1): add lakehouse tables to config
+79b841c 2026-12-20 10:10 +  4233 min  feat(step-1): add Delta and Auto Loader helpers
+91a0710 2026-12-20 10:12 +  4235 min  refactor(step-2): build bronze and silver tables
+76cc5f2 2026-12-20 10:21 +  4244 min  fix(step-1): poll Auto Loader query with a timeout
+4370300 2026-12-20 10:24 +  4247 min  fix(step-1): skip Auto Loader when there are no new files
+03877f2 2026-12-20 10:27 +  4250 min  feat(step-3): add DQX checks and quarantine rules
+8769849 2026-12-20 10:30 +  4253 min  refactor(step-4): train on silver tables
+4a75fae 2026-12-20 10:33 +  4256 min  refactor(step-7): lakehouse batch inference
+8566ff0 2026-12-20 10:38 +  4262 min  fix(step-2): keep the source column order in the data contract
+8de769d 2026-12-20 10:55 +  4279 min  docs(step-7): rerun static monitoring on lakehouse tables
+7e92d98 2026-12-20 11:08 +  4292 min  chore: remove file-based storage and schema.json
+9bf9203 2026-12-20 11:15 +  4298 min  feat(step-7): add rescued data check, reconciliation, run id and volume metrics
+403db43 2026-12-20 11:25 +  4308 min  feat(step-7): notify on job failure and long runs
+290ad57 2026-12-20 11:28 +  4311 min  feat(step-7): move job alert settings to bundle variables
+af18f65 2026-12-20 11:41 +  4324 min  chore: pin databricks-labs-dqx 0.17.2
+ae1d1f0 2026-12-20 12:05 +  4348 min  refactor: keep bronze as raw strings, split client gold from ops tables
+8549723 2026-12-20 12:18 +  4361 min  fix(step-1): count Auto Loader rows from the table
+e713436 2026-12-20 13:47 +  4450 min  docs: describe lakehouse architecture in README
+bafbfb8 2026-12-20 13:52 +  4455 min  docs(step-10): update UML diagrams for lakehouse
+a1fbfbf 2026-12-20 14:00 +  4463 min  Merge pull request #1 from roksolana-shendiukh/lakehouse
+Total duration: 74.4 h, commits: 99
